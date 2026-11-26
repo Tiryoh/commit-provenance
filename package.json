@@ -1,0 +1,13 @@
+{
+  "name": "commit-provenance",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "check-commit-provenance": "scripts/check-commit-provenance.mjs"
+  },
+  "scripts": {
+    "check": "node scripts/check-commit-provenance.mjs"
+  },
+  "license": "MIT"
+}

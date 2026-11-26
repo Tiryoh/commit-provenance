@@ -1,0 +1,12 @@
+# このリポジトリ自身のコミットも同じ規則で検査する。
+default_install_hook_types:
+  - commit-msg
+
+repos:
+  - repo: local
+    hooks:
+      - id: commit-provenance-check
+        name: commit provenance (check)
+        language: system
+        entry: node scripts/check-commit-provenance.mjs --message
+        stages: [commit-msg]

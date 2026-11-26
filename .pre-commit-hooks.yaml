@@ -1,0 +1,8 @@
+# 他のリポジトリから参照されるフックの定義。
+# 表記の正本は commit-provenance.md を参照する。
+- id: commit-provenance-check
+  name: commit provenance (check)
+  description: Assisted-by トレーラーの書式を検査する
+  language: node
+  entry: check-commit-provenance --message
+  stages: [commit-msg]

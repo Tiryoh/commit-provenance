@@ -16,6 +16,7 @@ const VERSION_PATTERN =
   /^(?:unknown|v?[0-9]+(?:\.[0-9]+)*(?:[-+][0-9A-Za-z.-]+)?)$/u;
 const MODEL_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._+/:#@-]*$/u;
 const REQUIRED_FIELDS = ['harness', 'model'];
+const ALLOWED_FIELDS = new Set(REQUIRED_FIELDS);
 
 function isRecord(value) {
   return typeof value === 'object' && value !== null;
@@ -53,7 +54,9 @@ function parseModel(value, errors) {
   const id = value.slice(separator + 1);
   validateId(provider, 'provider', errors);
   if (!MODEL_ID_PATTERN.test(id)) {
-    errors.push(`model-id "${id}" must not contain whitespace or "="`);
+    errors.push(
+      `model-id "${id}" must start with an alphanumeric character and use only alphanumerics or / . : + # @ - _`,
+    );
   }
   return { provider, id };
 }
@@ -102,6 +105,10 @@ export function parseAssistedByLine(line) {
       continue;
     }
     const [, key, fieldValue] = match;
+    if (!ALLOWED_FIELDS.has(key)) {
+      errors.push(`unknown field "${key}"`);
+      continue;
+    }
     if (fields.has(key)) {
       errors.push(`field "${key}" is repeated`);
       continue;

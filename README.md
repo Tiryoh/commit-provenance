@@ -4,17 +4,17 @@ AI 支援を受けたコミットに付ける `Assisted-by` トレーラーの�
 
 | ファイル | 内容 |
 |---|---|
-| [`commit-provenance.md`](commit-provenance.md) | `Assisted-by` の書式と、記録する情報・記録しない情報の規則。規則を変えるときはこのファイルを編集する |
+| [`commit-provenance.md`](commit-provenance.md) | `Assisted-by` の書式と、記録する情報・記録しない情報の規則（正本） |
 | [`scripts/check-commit-provenance.mjs`](scripts/check-commit-provenance.mjs) | 書式の検査スクリプト。依存パッケージはなく、Node.js だけで動く |
 | [`.pre-commit-hooks.yaml`](.pre-commit-hooks.yaml) | 他のリポジトリから参照するフックの定義 |
 
 ## 記録する目的
 
 後で見直すべきコミットを、ハーネスとモデルで機械的に抽出できるようにする。
-理由は [`commit-provenance.md` の「目的」](commit-provenance.md#目的)に書いている。
+詳しい背景は [`commit-provenance.md` の「目的」](commit-provenance.md#目的)を参照。
 
 ```console
-# コミットごとのハーネスとモデルを一覧する
+# コミットごとのハーネスとモデルを一覧表示する
 git log --format='%h %(trailers:key=Assisted-by,valueonly,separator=%x2C )'
 
 # 特定のモデルで作ったコミットを抽出する
@@ -37,10 +37,10 @@ repos:
 ```
 
 `rev` には使うタグを指定する。
-新しいタグを打ったら、この例の `rev` も更新する。
+すでに他のフックを使っているリポジトリでは、`default_install_hook_types` に既存のフック種別（`pre-commit` など）も並べて残す。
 
-追加した後、`prek install` を実行する。
-pre-commit を使う場合は `pre-commit install --hook-type commit-msg` を実行する。
+設定を追加した後、`prek install`（pre-commit を使う場合は `pre-commit install`）を実行する。
+`default_install_hook_types` を設定しない場合は、`--hook-type commit-msg` を付けてインストールする。
 
 ## TODO
 

@@ -20,10 +20,6 @@ repos:
       - id: commit-provenance-check
 ```
 
-## 由来
-
-非公開リポジトリの `commit-provenance.md` と `scripts/check-commit-provenance.mjs` から切り出した。
-
 ## TODO
 
 - `prepare-commit-msg` フックで、エージェントの環境変数（`AI_AGENT`、`CLAUDECODE`、`CURSOR_AGENT` など）からハーネスを判定し、`Assisted-by` 行を自動で付与する。各ハーネスが実際に設定する環境変数を確認してから実装する。

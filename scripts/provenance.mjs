@@ -49,7 +49,7 @@ export function check({ body, commits = [], mergedMessage, warnDisclosure = fals
       warnings.push('AI Disclosure disagrees with PR Assisted-by lines');
     }
   }
-  return { errors, warnings, required: [...required] };
+  return { errors: [...new Set(errors)], warnings, required: [...required] };
 }
 
 export function report(result) {

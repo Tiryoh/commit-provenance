@@ -1,0 +1,12 @@
+name: Check PR provenance
+description: Check Assisted-by coverage on PRs and retention after squash merges
+inputs:
+  token:
+    description: Read-only token for pull requests and contents
+    default: ${{ github.token }}
+  warn-disclosure:
+    description: Warn when AI Disclosure (Yes/No) disagrees with PR trailers
+    default: 'false'
+runs:
+  using: node24
+  main: scripts/action.mjs

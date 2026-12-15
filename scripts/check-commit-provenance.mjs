@@ -173,7 +173,7 @@ export function validateCommitMessage(message) {
   return errors;
 }
 
-function readCommits(range) {
+export function readCommits(range) {
   const output = execFileSync(
     'git',
     ['log', '--format=%x00%H%n%B', '--no-color', range],

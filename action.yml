@@ -5,7 +5,7 @@ inputs:
     description: Read-only token for pull requests and contents
     default: ${{ github.token }}
   warn-disclosure:
-    description: Warn when AI Disclosure (Yes/No) disagrees with PR trailers
+    description: Warn when AI Disclosure (checkbox or Yes/No) disagrees with PR trailers
     default: 'false'
 runs:
   using: node24

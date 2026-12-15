@@ -44,7 +44,10 @@ export function check({ body, commits = [], mergedMessage, warnDisclosure = fals
     if (merged) requireLines(declared, merged, 'merged commit', errors);
   }
   if (warnDisclosure) {
-    const answer = /^#+[ \t]+AI Disclosure[ \t]*\r?\n\s*(yes|no)\b/imu.exec(body)?.[1];
+    const section = body.replace(/<!--[\s\S]*?-->/gu, '').split(/^#+[ \t]+AI Disclosure[ \t]*\r?$/imu)[1];
+    const text = section?.split(/^#+[ \t]/mu)[0].trim() ?? '';
+    const box = /^- \[([ x])\] I used AI tools to help create this PR[ \t]*\r?$/imu.exec(text);
+    const answer = box ? (box[1] === ' ' ? 'no' : 'yes') : /^(yes|no)\b/iu.exec(text)?.[1];
     if (answer && (answer.toLowerCase() === 'yes') !== (declared.size > 0)) {
       warnings.push('AI Disclosure disagrees with PR Assisted-by lines');
     }

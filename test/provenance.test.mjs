@@ -30,6 +30,15 @@ test('preserve PR-only additions through squash alongside other trailers', () =>
   assert.ok(check({ body, mergedMessage: `${body}\n\ntext` }).errors.length);
 });
 
+test('recognizes the boilerplate checkbox, not the human review checkbox', () => {
+  const body = '## AI Disclosure\n<!-- instructions -->\n- [ ] I used AI tools to help create this PR\n- [x] A human has reviewed all changes in this PR';
+  const warnings = text => check({ body: text, warnDisclosure: true }).warnings.length;
+  assert.equal(warnings(body), 0);
+  assert.equal(warnings(`${body}\n\n${a}`), 1);
+  assert.equal(warnings(body.replace('[ ]', '[x]')), 1);
+  assert.equal(warnings(`${body.replace('[ ]', '[x]')}\n\n${a}`), 0);
+});
+
 test('disclosure mismatches only warn when enabled', () => {
   for (const body of ['## AI Disclosure\nYes', `## AI Disclosure\nNo\n\n${a}`]) {
     assert.deepEqual(check({ body }).warnings, []);

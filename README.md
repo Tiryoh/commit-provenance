@@ -81,7 +81,7 @@ jobs:
 `pull_request_target` はベース側のワークフローを使う。PR 側のコードの checkout・実行や、本文のシェルへの展開はしないこと。
 Action はイベントの本文と GitHub API の読み取りだけを使い、PR の編集やコメントは行わない。
 マージ前は100件ずつコミットを取得する。REST API の上限（250件）超過、件数不足、head 不一致、通信失敗は検査失敗とし、部分的な結果を合格にしない。
-`warn-disclosure`（既定は無効）は Markdown 見出し `## AI Disclosure` の直後の `Yes` / `No` と PR の来歴の有無が矛盾するときだけ警告する。
+`warn-disclosure`（既定は無効）は `## AI Disclosure` 内の `- [x] I used AI tools to help create this PR`（未チェックなら `[ ]`）または見出し直後の `Yes` / `No` と PR の来歴の有無が矛盾するときだけ警告する。
 
 Squash merge の既定メッセージには PR タイトルと説明を選び、確定前にトレーラーを確認する。
 マージ済みの `closed` では、その時点の PR 本文末尾の全行（PR だけの追加分を含む）が `merge_commit_sha` の実コミット末尾に残ったか検査する。
